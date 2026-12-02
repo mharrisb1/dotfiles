@@ -1,14 +1,18 @@
-local err = vim.api.nvim_get_hl(0, { name = "DiagnosticError", link = false })
-local dir = vim.api.nvim_get_hl(0, { name = "Directory", link = false })
-local pms = vim.api.nvim_get_hl(0, { name = "PmenuSel", link = false })
+local function define_highlights()
+  vim.api.nvim_set_hl(0, "StlModeNormal", { fg = "#d1d1d1", bg = "#292929", bold = true })
+  vim.api.nvim_set_hl(0, "StlModeInsert", { fg = "#292929", bg = "#3691f9", bold = true })
+  vim.api.nvim_set_hl(0, "StlModeVisual", { fg = "#292929", bg = "#f8ab17", bold = true })
+  vim.api.nvim_set_hl(0, "StlModeCommand", { fg = "#292929", bg = "#c07bf3", bold = true })
+  vim.api.nvim_set_hl(0, "StlModeReplace", { fg = "#292929", bg = "#ec7388", bold = true })
+  vim.api.nvim_set_hl(0, "StlModeTerminal", { fg = "#292929", bg = "#a8cc7c", bold = true })
+  vim.api.nvim_set_hl(0, "StlGit", { fg = "#87c3ff", bg = "#333333" })
+end
 
-vim.api.nvim_set_hl(0, "StlModeNormal", { fg = "#d1d1d1", bg = "#292929", bold = true })
-vim.api.nvim_set_hl(0, "StlModeInsert", { fg = "#292929", bg = "#3691f9", bold = true })
-vim.api.nvim_set_hl(0, "StlModeVisual", { fg = "#292929", bg = "#f8ab17", bold = true })
-vim.api.nvim_set_hl(0, "StlModeCommand", { fg = "#292929", bg = "#c07bf3", bold = true })
-vim.api.nvim_set_hl(0, "StlModeReplace", { fg = "#292929", bg = "#ec7388", bold = true })
-vim.api.nvim_set_hl(0, "StlModeTerminal", { fg = "#292929", bg = "#a8cc7c", bold = true })
-vim.api.nvim_set_hl(0, "StlGit", { fg = dir.fg, bg = pms.bg })
+define_highlights()
+vim.api.nvim_create_autocmd("ColorScheme", {
+  group = vim.api.nvim_create_augroup("StatuslineHighlights", { clear = true }),
+  callback = define_highlights,
+})
 
 local modes = {
   n = "NORMAL",

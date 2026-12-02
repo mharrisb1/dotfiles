@@ -1,8 +1,16 @@
-vim.api.nvim_set_hl(0, "TabLineFill", { bg = "#1c1c1c" })
-vim.api.nvim_set_hl(0, "Tabline", { fg = "#7c7c7c", bg = "#1c1c1c" })
-vim.api.nvim_set_hl(0, "TablineSel", { fg = "#d1d1d1", bg = "#292929", bold = true })
-vim.api.nvim_set_hl(0, "TablineModified", { fg = "#3691f9", bg = "#1c1c1c" })
-vim.api.nvim_set_hl(0, "TablineSelModified", { fg = "#3691f9", bg = "#292929", bold = true })
+local function define_highlights()
+  vim.api.nvim_set_hl(0, "TabLineFill", { bg = "#1c1c1c" })
+  vim.api.nvim_set_hl(0, "Tabline", { fg = "#7c7c7c", bg = "#1c1c1c" })
+  vim.api.nvim_set_hl(0, "TablineSel", { fg = "#d1d1d1", bg = "#292929", bold = true })
+  vim.api.nvim_set_hl(0, "TablineModified", { fg = "#3691f9", bg = "#1c1c1c" })
+  vim.api.nvim_set_hl(0, "TablineSelModified", { fg = "#3691f9", bg = "#292929", bold = true })
+end
+
+define_highlights()
+vim.api.nvim_create_autocmd("ColorScheme", {
+  group = vim.api.nvim_create_augroup("TablineHighlights", { clear = true }),
+  callback = define_highlights,
+})
 
 function _G._tabline()
   local result = ""
